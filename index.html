@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d1b">
+  <title>3D Liquid Toggle Animation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <h1>3D Liquid Toggle Animation</h1>
+
+    <section class="demo-frame" aria-label="Interactive 3D liquid toggle">
+      <div class="toggle-wrap">
+        <input class="toggle-input" type="checkbox" id="liquidToggle" aria-label="Toggle switch">
+        <label class="toggle" for="liquidToggle">
+          <span class="track-shine"></span>
+          <span class="state state-off">OFF</span>
+          <span class="state state-on">ON</span>
+          <span class="liquid-knob">
+            <span class="knob-highlight"></span>
+            <span class="knob-reflection"></span>
+          </span>
+        </label>
+      </div>
+      <p class="hint">CLICK THE SWITCH TO TOGGLE</p>
+      <div class="status" aria-live="polite">STATUS: <strong id="statusText">OFF</strong></div>
+    </section>
+
+    <section class="code-panel">
+      <div class="code-title"><span class="window-dots"><i></i><i></i><i></i></span> style.css <span class="language">CSS</span></div>
+      <pre><code>.toggle {
+  background: linear-gradient(145deg, #202b3d, #101827);
+  border-radius: 999px;
+  box-shadow: inset 5px 5px 12px #050a12,
+              inset -4px -4px 10px #35445b;
+}
+.liquid-knob {
+  background: radial-gradient(circle at 30% 25%,
+    #c8f7ff, #39c9ff 35%, #0877d1 75%);
+  transition: transform .55s cubic-bezier(.7, 0, .2, 1);
+}
+.toggle-input:checked + .toggle .liquid-knob {
+  transform: translateX(64px);
+}</code></pre>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
